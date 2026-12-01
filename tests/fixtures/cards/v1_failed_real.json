@@ -1,0 +1,11 @@
+{
+  "page_id": "1",
+  "book": "Тихая Ераклы",
+  "ok": false,
+  "error": "HTTPSConnectionPool(host='x', port=443): Max retries exceeded",
+  "ts": "2026-10-31T16:50:14",
+  "model": "both",
+  "duration_s": 9.4,
+  "schema_version": "1",
+  "data": {}
+}

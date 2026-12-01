@@ -1,0 +1,158 @@
+:root{
+  --bg:#f2f4f7; --card:#fff; --line:#dde3ea; --text:#1c2430;
+  --muted:#6b7787; --accent:#0b62c4; --accent2:#e8f1fb;
+  --ok:#1d8a4e; --warn:#b8860b; --err:#c0392b; --mono:Consolas,Menlo,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+header{display:flex;align-items:center;gap:18px;background:#12253a;color:#fff;padding:10px 18px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;letter-spacing:.5px}
+nav#tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav#tabs button{background:transparent;color:#c9d6e5;border:1px solid transparent;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+nav#tabs button:hover{color:#fff}
+nav#tabs button.active{background:#1d3c5c;color:#fff;border-color:#2c567f}
+.conn{margin-left:auto;font-size:12px;color:#9fb4c9}
+main{max-width:1250px;margin:16px auto;padding:0 14px}
+.tab{display:none}
+.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+.muted{color:var(--muted);font-weight:400;font-size:12px}
+.hint{color:var(--muted);font-size:12px;margin:6px 0}
+label{display:block;font-size:12px;color:#39465a;margin:8px 0 3px}
+input[type=text],input[type=password],select,textarea{
+  width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fbfcfe}
+textarea{font-family:var(--mono);font-size:12.5px}
+input[type=range]{width:100%}
+button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:14px;margin-top:8px;margin-right:6px}
+button:hover{border-color:#b9c4d0}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#0a56ad}
+button.danger{background:#fff;border-color:#e2a69b;color:var(--err)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 16px}
+@media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--muted);text-align:left;font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid #eef1f5;padding:6px 8px;vertical-align:top}
+tr:hover td{background:#f7fafd}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11.5px;background:var(--accent2);color:var(--accent)}
+.badge.ok{background:#e3f4ea;color:var(--ok)}
+.badge.warn{background:#fbf3dd;color:var(--warn)}
+.badge.err{background:#fbe6e2;color:var(--err)}
+.out{margin-top:10px;font-size:13px;white-space:pre-wrap}
+.out.ok{color:var(--ok)} .out.err{color:var(--err)}
+.linkbtn{display:inline-block;margin:6px 0;padding:8px 12px;background:#eef6ff;border:1px solid #bcd7f2;border-radius:8px;color:var(--accent);text-decoration:none;font-size:13px;word-break:break-all}
+.booklist{border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-height:180px;overflow:auto}
+.booklist label{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:13px;color:var(--text)}
+.progress{margin-top:10px}
+.bar{height:14px;background:#e6ebf1;border-radius:8px;overflow:hidden}
+.bar>div{height:100%;width:0;background:var(--accent);transition:width .4s}
+.logtail{background:#101822;color:#cfe2f3;font-family:var(--mono);font-size:12px;border-radius:8px;padding:10px 12px;max-height:260px;overflow:auto;white-space:pre-wrap;margin-top:10px}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row select{width:auto;min-width:240px}
+.hide{display:none!important}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.detail{grid-template-columns:1fr}}
+.detail img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.transcript{background:#f7f9fb;border:1px solid var(--line);border-radius:8px;padding:12px;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;max-height:640px;overflow:auto;margin:0}
+button.mini{padding:4px 10px;font-size:12.5px;margin:0}
+code{background:#eef1f5;border-radius:4px;padding:1px 5px;font-size:12.5px}
+
+/* ── v2.1: проверка и просмотр страницы ─────────────────────────── */
+.mono{font-family:var(--mono);font-size:12px}
+.snippet{font-size:11.5px;margin-top:2px;color:var(--muted)}
+.pageview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);gap:14px}
+@media(max-width:900px){.pageview{grid-template-columns:1fr}}
+.pageimg{position:relative;display:inline-block;max-width:100%}
+.pageimg img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+#page_overlay{position:absolute;inset:0;pointer-events:none}
+/* v6.2.1 (баг 5): бокс ТОЛЬКО на вхождении искомого слова — пословно,
+   точно на слове. Класса .lbox с постоянной рамкой на каждую строку
+   больше нет: раньше рамки рисовались на ВСЕ строки («куча квадратов,
+   выделяют всё подряд»). .wbox.line — запасная рамка строки для
+   вхождений без текстовых координат. */
+.wbox{position:absolute;border-radius:3px;pointer-events:auto;cursor:pointer;z-index:3;border:2.5px solid #e6194b;background:rgba(230,25,75,.16)}
+.wbox.c0{border-color:#e6194b;background:rgba(230,25,75,.16)}
+.wbox.c1{border-color:#3cb44b;background:rgba(60,180,75,.16)}
+.wbox.c2{border-color:#4363d8;background:rgba(67,99,216,.16)}
+.wbox.c3{border-color:#f58231;background:rgba(245,130,49,.18)}
+.wbox.c4{border-color:#911eb4;background:rgba(145,30,180,.16)}
+.wbox.c5{border-color:#008080;background:rgba(0,128,128,.16)}
+.wbox.line{border-width:2px;border-style:dashed}
+.wbox.hl{border-color:#b8860b;box-shadow:0 0 0 3px rgba(184,134,11,.55);z-index:4}
+.pageside{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sidelist{border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:380px;overflow:auto}
+.sidelist h3{font-size:13px;margin:0 0 8px;color:#39465a}
+.pline{display:flex;gap:8px;align-items:baseline;padding:3px 4px;border-radius:4px;cursor:pointer;font-size:12.5px}
+.pline:hover{background:#f0f5fb}
+.pline .ln{color:var(--muted);font-family:var(--mono);min-width:26px;text-align:right}
+.pline .lt{flex:1;min-width:0;overflow-wrap:anywhere}
+.pline .lc{color:var(--muted);font-size:11px}
+.pline.flagged .lt{color:var(--err)}
+.pline.hl{background:#fbf3dd}
+.rec{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.rec:hover{background:#f7fafd}
+.rec.flagged{border-color:#e2a69b}
+.rec .pp{margin:3px 0 0 14px;font-size:12.5px}
+.reclist .rec{cursor:default}
+.reclist h3{font-size:13px;margin:0 0 6px;color:#39465a}
+/* v6.2.1 (баг 6): панель «Найденное» — вхождения искомого слова */
+.occ{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px;font-size:13px;cursor:pointer}
+.occ:hover{background:#f0f5fb;border-color:#bcd7f2}
+.occ.active{background:#fbf3dd;border-color:#b8860b}
+.occ .muted{font-size:11.5px;overflow-wrap:anywhere}
+.wmatch{border-radius:3px;padding:0 1px}
+.wmatch.c0{background:rgba(230,25,75,.22)}
+.wmatch.c1{background:rgba(60,180,75,.22)}
+.wmatch.c2{background:rgba(67,99,216,.22)}
+.wmatch.c3{background:rgba(245,130,49,.25)}
+.wmatch.c4{background:rgba(145,30,180,.22)}
+.wmatch.c5{background:rgba(0,128,128,.22)}
+/* ── v6.1 (P3) → v6.2.1: подсветка найденного поиском — цвет по терму ── */
+
+.wbox .pin {
+  position: absolute; top: -10px; left: -10px;
+  width: 14px; height: 14px; border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+.wbox .pin.c0 { background: #e6194b; }
+.wbox .pin.c1 { background: #3cb44b; }
+.wbox .pin.c2 { background: #4363d8; }
+.wbox .pin.c3 { background: #f58231; }
+.wbox .pin.c4 { background: #911eb4; }
+.wbox .pin.c5 { background: #008080; }
+
+.pline.match { border-left: 4px solid transparent; }
+.pline.match.c0 { border-left-color: #e6194b; background: rgba(230, 25, 75, 0.06); }
+.pline.match.c1 { border-left-color: #3cb44b; background: rgba(60, 180, 75, 0.06); }
+.pline.match.c2 { border-left-color: #4363d8; background: rgba(67, 99, 216, 0.06); }
+.pline.match.c3 { border-left-color: #f58231; background: rgba(245, 130, 49, 0.07); }
+.pline.match.c4 { border-left-color: #911eb4; background: rgba(145, 30, 180, 0.06); }
+.pline.match.c5 { border-left-color: #008080; background: rgba(0, 128, 128, 0.06); }
+
+.hits-legend { margin: 2px 0 6px; }
+.hl-chip {
+  display: inline-block; padding: 1px 8px; margin-right: 4px;
+  border-radius: 10px; color: #fff; font-size: 0.85em;
+}
+.hl-chip.c0 { background: #e6194b; }
+.hl-chip.c1 { background: #3cb44b; }
+.hl-chip.c2 { background: #4363d8; }
+.hl-chip.c3 { background: #f58231; }
+.hl-chip.c4 { background: #911eb4; }
+.hl-chip.c5 { background: #008080; }
+
+/* v6.3.2 (F-3): баннер в просмотрщике — почему нет слов-квадратов */
+.occ-banner {
+  margin: 4px 0 6px; padding: 6px 10px; border-radius: 6px;
+  background: #f4f1e8; border: 1px solid #d8d2c4;
+  font-size: 0.92em; color: #6b5d3f;
+}
+.occ-banner.warn { background: #fdf3e4; border-color: #e5c07b; color: #7a5b1e; }
+/* v6.3.2 (S-2): полоса прогресса в паузе */
+#index_bar.paused { background: #d9a521; animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+#warn, .hint.warn { color: #b3761a; }

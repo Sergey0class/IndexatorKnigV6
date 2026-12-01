@@ -1,0 +1,1 @@
+"""Phase 1: тесты домена (fsbooks/domain/)."""

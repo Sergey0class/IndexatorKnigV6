@@ -1,0 +1,1 @@
+"""Развёртывание: spawn/healthwait/stop + smoke + туннель."""

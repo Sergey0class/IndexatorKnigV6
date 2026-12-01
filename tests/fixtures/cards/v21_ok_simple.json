@@ -1,0 +1,63 @@
+{
+  "page_id": "0037-L",
+  "book": "Test",
+  "ok": true,
+  "error": "",
+  "ts": "2026-11-05T12:00:00",
+  "model": "hybrid-2.1",
+  "duration_s": 40.0,
+  "schema_version": "2.1",
+  "data": {
+    "transcription": "деревня Нижняя Никиткина\nИванъ Петровъ 45\nПетръ Ивановъ 20",
+    "raw_lines": [
+      {"n": 1, "text": "деревня Нижняя Никиткина", "conf": 0.90, "conf_b": 0.85,
+       "disagreement": 0.05, "bbox_norm": [0.10, 0.10, 0.90, 0.15],
+       "flag": false, "flag_reasons": []},
+      {"n": 2, "text": "Иванъ Петровъ 45", "conf": 0.70, "conf_b": 0.60,
+       "disagreement": 0.20, "bbox_norm": [0.10, 0.16, 0.90, 0.20],
+       "flag": false, "flag_reasons": []},
+      {"n": 3, "text": "Петръ Ивановъ 20", "conf": 0.40, "conf_b": 0.30,
+       "disagreement": 0.40, "bbox_norm": [0.10, 0.21, 0.90, 0.25],
+       "flag": true,
+       "flag_reasons": [
+         "уверенность 0.40 < 0.6",
+         "расхождение читателей 0.40 > 0.3"
+       ]}
+    ],
+    "records": [
+      {
+        "n": 1,
+        "household_no": "1",
+        "settlement": "д. Нижняя Никиткина",
+        "source_lines": [1, 2, 3],
+        "persons": [
+          {"f": "Петровъ", "i": "Иванъ", "o": "Степановъ",
+           "age": 45, "age_prev": 44, "relation": "глава", "source_lines": [2]},
+          {"f": "Петровъ", "i": "Петръ", "o": "Ивановъ",
+           "age": 20, "age_prev": 19, "relation": "сын", "source_lines": [3]}
+        ]
+      }
+    ],
+    "persons": [
+      {"f": "Петровъ", "i": "Иванъ", "o": "Степановъ"},
+      {"f": "Петровъ", "i": "Петръ", "o": "Ивановъ"}
+    ],
+    "settlements": ["д. Нижняя Никиткина"],
+    "years": [1880],
+    "meta": {
+      "mode": "htr+vlm",
+      "models": {"reader_a": "achimrabus/crnn-ctc-russian",
+                 "reader_b": "manuscript-ocr (EAST+TRBA)",
+                 "structurer": "Qwen3-VL-8B-GGUF-Q4KM"},
+      "htr": {"n_lines": 3, "avg_conf": 0.666, "avg_disagreement": 0.216},
+      "vlm": {"ok": true, "n_records": 1}
+    },
+    "review": {
+      "flagged_lines": [3],
+      "page_flag": false,
+      "reasons": {"3": ["уверенность 0.40 < 0.6",
+                        "расхождение читателей 0.40 > 0.3"]},
+      "vlm_notes": []
+    }
+  }
+}

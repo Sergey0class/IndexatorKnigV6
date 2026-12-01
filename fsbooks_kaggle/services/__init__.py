@@ -1,0 +1,1 @@
+"""Сервисы: Reader (GPU 1) + Structurer (GPU 0)."""

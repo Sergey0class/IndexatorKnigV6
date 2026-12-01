@@ -1,0 +1,79 @@
+{
+  "page_id": "0005-R",
+  "book": "Test",
+  "ok": true,
+  "error": "",
+  "ts": "2026-11-09T18:00:00",
+  "model": "hybrid-3",
+  "duration_s": 41.5,
+  "schema_version": "3",
+  "image_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "data": {
+    "transcription": "село Спасское\nСтепанъ Сидоровъ 60\nОфросинья Степанова 38",
+    "raw_lines": [
+      {"n": 1, "bbox": [12, 40, 1760, 96],
+       "bbox_norm": [0.01, 0.02, 0.95, 0.05],
+       "text": "село Спасское", "conf": null,
+       "text_b": "село Спасское", "conf_b": 0.91,
+       "disagreement": 0.0, "seg_source": "surya-det",
+       "flag": false, "flag_reasons": []},
+      {"n": 2, "bbox": [12, 110, 1760, 168],
+       "bbox_norm": [0.01, 0.06, 0.95, 0.09],
+       "text": "Степанъ Сидоровъ 60", "conf": null,
+       "text_b": "Стеианъ Сидоровъ 60", "conf_b": 0.62,
+       "disagreement": 0.05, "seg_source": "surya-det",
+       "flag": false, "flag_reasons": []},
+      {"n": 3, "bbox": [12, 182, 1760, 240],
+       "bbox_norm": [0.01, 0.10, 0.95, 0.13],
+       "text": "Офросинья Степанова 38", "conf": null,
+       "text_b": "Офросинва Немова 38", "conf_b": 0.30,
+       "disagreement": 0.42, "seg_source": "surya-det",
+       "flag": true,
+       "flag_reasons": ["расхождение читателей 0.42 > 0.3"]}
+    ],
+    "records": [
+      {
+        "n": 1,
+        "household_no": "12",
+        "settlement": "село Спасское",
+        "source_lines": [1, 2, 3],
+        "persons": [
+          {"f": "Сидоровъ", "i": "Степанъ", "o": "",
+           "age": 60, "age_prev": 59, "relation": "глава",
+           "source_lines": [2]},
+          {"f": "", "i": "Офросинья", "o": "Степанова",
+           "age": 38, "age_prev": 37, "relation": "жена",
+           "source_lines": [3]}
+        ]
+      }
+    ],
+    "persons": [
+      {"f": "Сидоровъ", "i": "Степанъ", "o": ""},
+      {"f": "", "i": "Офросинья", "o": "Степанова"}
+    ],
+    "settlements": ["село Спасское"],
+    "years": [],
+    "meta": {
+      "mode": "htr+vlm",
+      "doc_type": "исповедка",
+      "unit": "семья/двор",
+      "models": {
+        "reader_a": "surya-ocr 0.13.1 (langs=ru)",
+        "reader_b": "cyrillic-trocr/trocr-handwritten-cyrillic",
+        "segmenter": "surya-det",
+        "structurer": "cyankiwi/Qwen3-VL-8B-Instruct-AWQ-4bit"
+      },
+      "htr": {"n_lines": 3, "avg_conf": null,
+              "avg_disagreement": 0.157, "elapsed_s": 21.4,
+              "t_detect": 3.9, "t_recognize": 2.9, "cross_mode": "all"},
+      "vlm": {"ok": true, "n_records": 1, "elapsed_s": 18.6},
+      "page_quality": {"laplacian_var": 220.5, "blur": false}
+    },
+    "review": {
+      "flagged_lines": [3],
+      "page_flag": false,
+      "reasons": {"3": ["расхождение читателей 0.42 > 0.3"]},
+      "vlm_notes": []
+    }
+  }
+}

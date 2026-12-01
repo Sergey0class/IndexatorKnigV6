@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FS Books — FamilySearch → индекс → поиск</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">FS&nbsp;Books</div>
+  <nav id="tabs">
+    <button data-tab="books" class="active">Книги и скачивание</button>
+    <button data-tab="index">Индексация</button>
+    <button data-tab="search">Поиск</button>
+    <button data-tab="settings">Настройки</button>
+    <button data-tab="logs">Логи</button>
+  </nav>
+  <div id="conn" class="conn"></div>
+</header>
+
+<main>
+
+<!-- ================================================== КНИГИ -->
+<section id="tab-books" class="tab active">
+
+  <div class="card">
+    <h2>Доступ к FamilySearch <span class="muted">(протухает — обновляй здесь же)</span></h2>
+    <div class="grid2">
+      <div>
+        <label>Кука fssessionid <span class="muted">(браузер на familysearch.org → F12 → Application → Cookies → fssessionid; вставь значение)</span></label>
+        <input type="password" id="fs_cookie" placeholder="значение fssessionid" autocomplete="off">
+        <label>Бета-токен access_token <span class="muted">(или получи по кнопке ниже)</span></label>
+        <input type="password" id="fs_token" placeholder="access_token (необязательно, если берёшь ссылкой ниже)" autocomplete="off">
+        <label>API-ключ Kaggle-шлюза <span class="muted">(если задан в ноутбуке; обычно пусто)</span></label>
+        <input type="password" id="gw_api_key" placeholder="X-API-Key шлюза (необязательно)" autocomplete="off">
+        <label>URL туннеля Cloudflare <span class="muted">(после каждого перезапуска ноутбука Kaggle — новый, вставь здесь)</span></label>
+        <input type="text" id="gw_url" placeholder="https://xxx-yyy.trycloudflare.com">
+        <button id="btn_secrets" class="primary">Сохранить</button>
+        <button id="btn_fs_check">Проверить доступ</button>
+        <button id="btn_gw_check">Проверить туннель</button>
+      </div>
+      <div>
+        <label>Авторизация токеном (OAuth)</label>
+        <button id="btn_auth_url">1. Получить ссылку авторизации</button>
+        <div id="auth_url_box" class="hide">
+          <p class="hint" id="auth_url_hint"></p>
+          <a id="auth_url_link" href="#" target="_blank" class="linkbtn">Открыть ссылку (войти, разрешить) →</a>
+          <label>2. Вставь ВЕСЬ адрес из строки браузера (127.0.0.1:53682/callback?code=…)</label>
+          <input type="text" id="auth_callback" placeholder="http://127.0.0.1:53682/callback?code=...">
+          <button id="btn_auth_code">3. Обменять на токен</button>
+        </div>
+        <div id="fs_check_out" class="out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Добавить книгу</h2>
+    <div class="grid3">
+      <div>
+        <label>Ссылка на фильм/том в просмотрщике FamilySearch</label>
+        <input type="text" id="book_link" placeholder="https://www.familysearch.org/ark:/61903/3:1:3QS7-… (новый) или …?wc=…&cc=… (старый)">
+      </div>
+      <div>
+        <label>Как называется книга <span class="muted">(папка = название + год)</span></label>
+        <input type="text" id="book_name" placeholder="Исповедки Нижнеудинск, Никольская церковь">
+      </div>
+      <div>
+        <label>Год</label>
+        <input type="text" id="book_year" placeholder="1880">
+        <label>Тип документа</label>
+        <select id="book_type">
+          <option value="исповедка">исповедка</option>
+          <option value="метрика">метрика</option>
+          <option value="ревизия">ревизская сказка</option>
+          <option value="default">другое / не знаю</option>
+        </select>
+      </div>
+    </div>
+    <button id="btn_add_book" class="primary">Добавить книгу</button>
+    <div id="add_book_out" class="out"></div>
+    <p class="hint">Поддерживаются все актуальные форматы FamilySearch: новый просмотрщик (<code>ark:/61903/3:1:…?view=explore…</code>, включая ссылки-цитаты и локализованные <code>/ru/…</code>), старый с контекстом (<code>?wc=…&cc=…</code> и <code>?owc=…</code>), голый ark или wc. Для ссылок без wc контекст запрашивается у FamilySearch автоматически. Ссылки на записи (<code>1:1:…</code>), каталог, коллекцию и страницу поиска образов распознаются и отклоняются с подсказкой.</p>
+  </div>
+
+  <div class="card">
+    <h2>Добавить книгу с локальными файлами <span class="muted">(третий способ — файлы прямо с сайта)</span></h2>
+    <div class="grid3">
+      <div>
+        <label>Как называется книга <span class="muted">*</span></label>
+        <input type="text" id="book_upload_name" placeholder="Исповедки Верхний Лог">
+      </div>
+      <div>
+        <label>Год</label>
+        <input type="text" id="book_upload_year" placeholder="1880">
+        <label>Тип документа</label>
+        <select id="book_upload_type">
+          <option value="исповедка">исповедка</option>
+          <option value="метрика">метрика</option>
+          <option value="ревизия">ревизская сказка</option>
+          <option value="default">другое / не знаю</option>
+        </select>
+      </div>
+      <div>
+        <label>Файлы образов <span class="muted">(jpg/png, можно несколько)</span></label>
+        <input type="file" id="book_upload_files" multiple accept="image/jpeg,image/png">
+      </div>
+    </div>
+    <button id="btn_book_upload" class="primary">Загрузить книгу</button>
+    <div id="book_upload_out" class="out"></div>
+    <p class="hint">Файлы складываются в папку книги (<code>images/</code>), книга сразу
+       появляется в библиотеке и <b>автоматически нарезается</b> на страницы —
+       дальше обычная индексация и поиск. Ссылки не нужны: для scans с
+       диска/флешки.</p>
+  </div>
+
+  <div class="card">
+    <h2>Библиотека</h2>
+    <table id="books_table">
+      <thead>
+        <tr><th>Книга</th><th>Тип</th><th>Образы</th><th>Страницы</th>
+            <th>Индексация</th><th>Записи / флаги</th><th>Статус / задача</th><th>Действия</th></tr>
+      </thead>
+      <tbody id="books_tbody"></tbody>
+    </table>
+    <p class="hint">«Докачать» — докачает недостающие и переберёт битые. «Диапазон…» — качает
+       только заданные номера (например <code>20-100</code> или <code>5</code>); пусто/«все» — книга целиком.
+       Скачанные образы <b>нарезаются на страницы автоматически</b> сразу после скачивания.
+       «✂ заново» — аварийная перенарезка (если страницы побились). «🗑» — удалить книгу (папку с диска и записи из базы).</p>
+  </div>
+</section>
+
+<!-- ================================================== ИНДЕКСАЦИЯ -->
+<section id="tab-index" class="tab">
+  <div class="card">
+    <h2>Текущий шлюз Kaggle</h2>
+    <div class="grid2">
+      <div>
+        <label>URL туннеля <span class="muted">(задаётся на вкладке «Книги и скачивание», там же кнопка «Проверить туннель»)</span></label>
+        <div id="gw_url_view" class="out" style="margin-top:2px">—</div>
+        <label>Модель</label>
+        <select id="gw_model">
+          <option value="a">a (одна GPU)</option>
+          <option value="b">b (вторая GPU)</option>
+          <option value="both">both (ансамбль)</option>
+        </select>
+        <button id="btn_gw_save" class="primary">Сохранить модель в конфиг</button>
+        <button id="btn_gw_check_idx">Проверить сервер</button>
+      </div>
+      <div>
+        <div id="gw_check_out" class="out"></div>
+        <label style="margin-top:8px">Новый URL туннеля <span class="muted">(v6.3.2: подмена НА ЛЕТУ — если Kaggle перезапустился и адрес сменился, а индексация идёт/на паузе)</span></label>
+        <div class="row" style="display:flex;gap:6px;margin-top:4px">
+          <input type="text" id="gw_url_live" placeholder="https://новый-адрес.trycloudflare.com" style="flex:1">
+          <button id="btn_gw_live">Обновить URL шлюза</button>
+        </div>
+        <div id="gw_live_out" class="out" style="margin-top:4px"></div>
+        <p class="hint">Ноутбук <code>kaggle_htr_v6.3.2.ipynb</code> должен быть
+           запущен на Kaggle и туннель поднят. Шлюз отвечает на <code>/health</code>,
+           распознавание — <code>/ocr</code>. Перезапустил ноутбук — вставь новый
+           URL туннеля здесь (индексация на паузе продолжится сама) или на
+           вкладке «Книги и скачивание».</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Что индексируем</h2>
+    <div id="index_books" class="booklist"></div>
+    <div class="grid3" style="margin-top:10px">
+      <div>
+        <label>Режим</label>
+        <select id="index_mode">
+          <option value="new">новые страницы (до-индексация)</option>
+          <option value="range">диапазон / отдельные страницы</option>
+          <option value="force">всё заново (переиндексация)</option>
+        </select>
+      </div>
+      <div>
+        <label>Диапазон <span class="muted">(для режима «диапазон»: 5-40, 42, 55-L)</span></label>
+        <input type="text" id="index_ranges" placeholder="5-40, 42, 55-L">
+      </div>
+      <div>
+        <label>Конвейер <span class="muted">(ноутбук v2.1)</span></label>
+        <select id="index_ai_mode">
+          <option value="">по конфигу</option>
+          <option value="htr">только HTR (без разбора)</option>
+          <option value="htr+vlm">HTR + Qwen (записи и поля)</option>
+        </select>
+      </div>
+      <div style="align-self:end">
+        <button id="btn_index_start" class="primary">Начать индексацию</button>
+        <button id="btn_index_stop" class="danger">Стоп</button>
+      </div>
+    </div>
+    <div id="index_out" class="out"></div>
+    <div class="progress hide" id="index_progress_wrap">
+      <div class="bar"><div id="index_bar"></div></div>
+      <div id="index_progress_text" class="hint"></div>
+    </div>
+    <pre id="index_log" class="logtail"></pre>
+  </div>
+</section>
+
+<!-- ================================================== ПОИСК -->
+<section id="tab-search" class="tab">
+  <div class="card">
+    <h2>Поиск по проиндексированным книгам <span class="muted">(локально, бесплатно)</span></h2>
+    <label>Что искать <span class="muted">(одно поле на всё: имена, фамилии, места, годы, даты, любой текст — можно несколько слов через пробел; сработает любое)</span></label>
+    <input type="text" id="s_q" placeholder="Савельев  ·  Никиткина  ·  1880  ·  исповед" style="margin-bottom:6px;max-width:640px">
+    <div class="row">
+      <div style="min-width:280px;max-width:420px;flex:1">
+        <label>Нечёткость: <span id="s_fuzzy_val">80</span> <span class="muted">(0 = точное совпадение, 100 = искать всё похожее)</span></label>
+        <input type="range" id="s_fuzzy" min="0" max="100" step="5" value="80">
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="s_all_books" checked> искать во всех книгах (сними — выберешь ниже)</label>
+    <div id="search_books" class="booklist hide"></div>
+    <button id="btn_search" class="primary">Искать</button>
+    <span id="search_info" class="muted"></span>
+  </div>
+
+  <div class="card">
+    <h2>Результаты</h2>
+    <table id="results_table">
+      <thead><tr><th>Книга</th><th>Стр.</th><th>Кто найден</th><th>Место</th><th>Годы</th><th></th></tr></thead>
+      <tbody id="results_tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="card hide" id="detail_card">
+    <h2 id="detail_title"></h2>
+    <div class="detail">
+      <img id="detail_img" src="" alt="страница">
+      <pre id="detail_text" class="transcript"></pre>
+    </div>
+    <div id="detail_records" class="reclist"></div>
+  </div>
+</section>
+
+<!-- ================================================== ПРОСМОТР СТРАНИЦЫ (v6.2.0) -->
+<!-- BUG-OPEN-1: раньше просмотрщик #page_card жил ВНУТРИ вкладки «Проверка»
+     (#tab-review), вкладки переключаются классом .tab/.active, и из вкладки
+     «Поиск» кнопка «с подсветкой ↗» снимала .hide с карточки, но она
+     оставалась в СКРЫТОЙ секции — пользователь не видел НИЧЕГО. Теперь
+     #page_card — прямой ребёнок <main>: виден из любой вкладки; кнопка
+     «открыть» в выдаче реально разворачивает страницу. -->
+<section id="page_card" class="card hide">
+  <h2 id="page_title"></h2>
+  <div class="row" id="page_navbar">
+    <button class="mini" id="pg_prev">◀ предыдущая</button>
+    <span id="pg_pos" class="muted"></span>
+    <button class="mini" id="pg_next">следующая ▶</button>
+    <span id="pg_hint" class="muted"></span>
+  </div>
+  <div class="pageview">
+    <div class="pageimg" id="page_img_wrap">
+      <img id="page_img" src="" alt="страница">
+      <div id="page_overlay"></div>
+    </div>
+    <div class="pageside">
+      <div id="page_meta" class="hint"></div>
+      <!-- v6.2.1 (баг 6): панель показывает ТОЛЬКО вхождения искомого
+           слова (кликабельно → переход к квадратику), а не все записи -->
+      <div class="sidelist"><h3>Найденное <span class="muted">(вхождения искомого слова)</span></h3><div id="page_records"></div></div>
+      <div class="sidelist"><h3>Строки (чтение HTR «как написано»)</h3><div id="page_lines"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================== НАСТРОЙКИ -->
+<section id="tab-settings" class="tab">
+  <div class="card">
+    <h2>config.yaml <span class="muted">(те же настройки, что правятся руками в файле)</span></h2>
+    <textarea id="config_text" rows="28" spellcheck="false"></textarea>
+    <button id="btn_config_save" class="primary">Сохранить config.yaml</button>
+    <button id="btn_db_rebuild">Пересобрать базу из файлов</button>
+    <div id="settings_out" class="out"></div>
+    <p class="hint">Секреты (кука/токен/ключ шлюза) живут в secrets.yaml — вкладка «Книги».
+       Промты индексации — прямо в этом файле, секция prompts.</p>
+  </div>
+</section>
+
+<!-- ================================================== ЛОГИ -->
+<section id="tab-logs" class="tab">
+  <div class="card">
+    <h2>Логи</h2>
+    <div class="row">
+      <select id="log_file"></select>
+      <label class="chk"><input type="checkbox" id="log_auto" checked> автообновление</label>
+      <button id="btn_log_refresh">Обновить</button>
+      <button id="btn_telemetry_export" title="Собрать телеметрию прогона (jsonl) и логи в один zip — прислать для разбора">Скачать телеметрию (zip)</button>
+    </div>
+    <pre id="log_tail" class="logtail"></pre>
+  </div>
+</section>
+
+</main>
+<script src="/web/app.js"></script>
+</body>
+</html>
